@@ -1,4 +1,4 @@
-# CS 2620 — Pset 4
+# Replicated Editor
 
 Collaborative editing on top of Multi-Paxos with a WebSocket bridge between
 browser clients and the replicated log.
