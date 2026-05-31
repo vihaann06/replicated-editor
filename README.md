@@ -3,11 +3,6 @@
 Collaborative editing on top of Multi-Paxos with a WebSocket bridge between
 browser clients and the replicated log.
 
-Course context for the original KV lab:
-https://read.seas.harvard.edu/cs2620/2026/pset3/
-
-Put your lab notebook in `TURNIN.md`, and document collaborators in `AUTHORS.md`.
-
 ## Project layout
 
 | Path | Role |
