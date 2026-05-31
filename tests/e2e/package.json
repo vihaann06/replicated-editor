@@ -1,0 +1,15 @@
+{
+  "name": "pset4-full-app-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test --reporter=list",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  },
+  "dependencies": {
+    "playright": "^0.0.22"
+  }
+}

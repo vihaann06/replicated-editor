@@ -1,0 +1,74 @@
+[
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/Cotamer.dir/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/cotamer/cotamer.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/cotamer/cotamer.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/cotamer/cotamer.cc",
+  "output": "CMakeFiles/Cotamer.dir/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/cotamer/cotamer.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/Cotamer.dir/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/cotamer/io.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/cotamer/io.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/cotamer/io.cc",
+  "output": "CMakeFiles/Cotamer.dir/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/cotamer/io.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/Pancy.dir/server/legacy/pancy_kv/pancydb.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv/pancydb.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv/pancydb.cc",
+  "output": "CMakeFiles/Pancy.dir/server/legacy/pancy_kv/pancydb.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/Pancy.dir/server/legacy/pancy_kv/client_model.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv/client_model.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv/client_model.cc",
+  "output": "CMakeFiles/Pancy.dir/server/legacy/pancy_kv/client_model.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/Pancy.dir/server/legacy/pancy_kv/lockseq_model.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv/lockseq_model.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv/lockseq_model.cc",
+  "output": "CMakeFiles/Pancy.dir/server/legacy/pancy_kv/lockseq_model.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/Pancy.dir/server/legacy/simulation/utils.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation/utils.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation/utils.cc",
+  "output": "CMakeFiles/Pancy.dir/server/legacy/simulation/utils.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/pt-single.dir/server/legacy/runners/pt-single.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/runners/pt-single.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/runners/pt-single.cc",
+  "output": "CMakeFiles/pt-single.dir/server/legacy/runners/pt-single.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/pt-backup.dir/server/legacy/runners/pt-backup.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/runners/pt-backup.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/runners/pt-backup.cc",
+  "output": "CMakeFiles/pt-backup.dir/server/legacy/runners/pt-backup.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/pt-paxos.dir/server/paxos/pt-paxos.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos/pt-paxos.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos/pt-paxos.cc",
+  "output": "CMakeFiles/pt-paxos.dir/server/paxos/pt-paxos.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/pt-paxos.dir/server/no_consensus/fcfs_relay.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/no_consensus/fcfs_relay.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/no_consensus/fcfs_relay.cc",
+  "output": "CMakeFiles/pt-paxos.dir/server/no_consensus/fcfs_relay.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/pt-paxos.dir/server/networking/websocket_server.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/networking/websocket_server.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/networking/websocket_server.cc",
+  "output": "CMakeFiles/pt-paxos.dir/server/networking/websocket_server.cc.o"
+},
+{
+  "directory": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build",
+  "command": "/opt/homebrew/opt/llvm/bin/clang++  -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4 -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/paxos -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/pancy_kv -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/legacy/simulation -I/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/.. -std=gnu++23 -g -O3 -W -Wall -isystem /opt/homebrew/opt/llvm/include/c++/v1 -I/opt/homebrew/opt/llvm/include -o CMakeFiles/pt-paxos.dir/server/networking/ws_sha1.cc.o -c /Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/networking/ws_sha1.cc",
+  "file": "/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/server/networking/ws_sha1.cc",
+  "output": "CMakeFiles/pt-paxos.dir/server/networking/ws_sha1.cc.o"
+}
+]

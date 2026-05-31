@@ -1,0 +1,7 @@
+/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build/CMakeFiles/Cotamer.dir
+/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build/CMakeFiles/Pancy.dir
+/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build/CMakeFiles/pt-single.dir
+/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build/CMakeFiles/pt-backup.dir
+/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build/CMakeFiles/pt-paxos.dir
+/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build/CMakeFiles/edit_cache.dir
+/Users/vihaangupta/Desktop/cs2620-s26-psets-vihaann06/pset4/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,12 @@
+{
+  "name": "pset4-stress-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test --reporter=list",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

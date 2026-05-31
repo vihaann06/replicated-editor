@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collaborative editor (stub)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #fff;
+      --border: #e0e3e8;
+      --text: #1a1d23;
+      --muted: #5c6570;
+      --accent: #2563eb;
+      --status-off: #9a3412;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 1.5rem;
+    }
+    #presenceLabel {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    #presenceDots {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-width: 1.2rem;
+      min-height: 1rem;
+    }
+    .presence-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+    .presence-more {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-left: 0.1rem;
+    }
+    .editor-shell {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+    #remoteCursorLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .remote-caret {
+      position: absolute;
+      width: 2px;
+      height: 1.3em;
+      border-radius: 2px;
+      transform: translateY(1px);
+    }
+    .remote-caret-label {
+      position: absolute;
+      top: -1.05rem;
+      left: -1px;
+      font-size: 0.65rem;
+      line-height: 1;
+      color: #fff;
+      padding: 0.12rem 0.28rem;
+      border-radius: 0.28rem;
+      white-space: nowrap;
+      max-width: 9rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #cursorMirror {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+      visibility: hidden;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0.75rem 1rem 0;
+      min-height: 0;
+    }
+    #editor {
+      flex: 1;
+      width: 100%;
+      min-height: 12rem;
+      resize: vertical;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    #editor:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.35);
+      outline-offset: 1px;
+    }
+    footer {
+      margin-top: auto;
+      padding: 0.5rem 1rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    #status {
+      font-weight: 600;
+      color: var(--status-off);
+    }
+    #status.connected { color: #166534; }
+    #status.reconnecting { color: #a16207; }
+    .hint {
+      opacity: 0.85;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <span id="presenceLabel">0 active</span>
+      <div id="presenceDots" aria-label="Connected collaborators"></div>
+    </div>
+  </header>
+
+  <main>
+    <label for="editor" class="visually-hidden">Document body</label>
+    <div class="editor-shell">
+      <textarea id="editor" spellcheck="true" placeholder="Start typing… (Yjs updates are logged to the console)"></textarea>
+      <div id="remoteCursorLayer" aria-hidden="true"></div>
+      <div id="cursorMirror"></div>
+    </div>
+  </main>
+
+  <footer>
+    <span id="status">Disconnected</span>
+    <span class="hint">Serve this folder over HTTP • run <code>pt-paxos --websocket</code> for ws://localhost:5050</span>
+  </footer>
+
+  <!--
+    Why not raw yjs.mjs from npm?
+    The package file uses bare imports like `lib0/observable`. Browsers only resolve
+    module specifiers that start with ./ ../ or / (or an import map). So you need
+    either a bundler, an import map for every dependency, OR a CDN that serves a
+    pre-bundled ESM build. esm.sh bundles yjs + lib0 into one graph you can import.
+
+    file:// and modules:
+    Opening this file as file:///... often blocks or complicates loading https
+    modules. Serve this folder over HTTP instead, e.g. from pset4/frontend run:
+      python3 -m http.server 8765
+    then open http://localhost:8765/index.html
+  -->
+  <script type="module">
+    /**
+     * Yjs via esm.sh — bundled ESM (no npm); version pinned for class demos.
+     * (Raw https://cdn.jsdelivr.net/npm/yjs/.../yjs.mjs leaves bare "lib0/..." imports.)
+     */
+    import * as Y from "https://esm.sh/yjs@13.6.20";
+
+    "use strict";
+
+    // -------------------------------------------------------------------------
+    // Config — replace with server-driven URL later if needed
+    // -------------------------------------------------------------------------
+    /** WebSocket URL (pt-paxos --websocket listens on 5050). */
+    const WS_URL = "ws://localhost:5050";
+
+    const editor = document.getElementById("editor");
+    const statusEl = document.getElementById("status");
+    const presenceLabelEl = document.getElementById("presenceLabel");
+    const presenceDotsEl = document.getElementById("presenceDots");
+    const remoteCursorLayerEl = document.getElementById("remoteCursorLayer");
+    const cursorMirrorEl = document.getElementById("cursorMirror");
+
+    // -------------------------------------------------------------------------
+    // Yjs — shared document + "content" text (CRDT)
+    // -------------------------------------------------------------------------
+    /** Root CRDT document (maps to one collaborative room / file later). */
+    const ydoc = new Y.Doc();
+    /** Shared text field bound to the textarea; name matches future persistence key. */
+    const ytext = ydoc.getText("content");
+
+    // -------------------------------------------------------------------------
+    // Status bar
+    // -------------------------------------------------------------------------
+    /**
+     * Updates the footer status text + CSS class.
+     * Later: drive from WebSocket onopen / onclose / onerror / custom reconnect loop.
+     */
+    function setStatus(text, variant) {
+      statusEl.textContent = text;
+      statusEl.className = "";
+      if (variant === "connected") statusEl.classList.add("connected");
+      else if (variant === "reconnecting") statusEl.classList.add("reconnecting");
+    }
+
+    setStatus("Disconnected", "off");
+    let presenceSelfId = null;
+    let lastSentCursor = -1;
+    let presenceClients = [];
+
+    function setPresence(clients) {
+      const people = Array.isArray(clients) ? clients : [];
+      presenceClients = people;
+      const n = people.length;
+      presenceLabelEl.textContent = `${n} active`;
+      presenceDotsEl.replaceChildren();
+      const maxDots = 10;
+      for (let i = 0; i < Math.min(n, maxDots); ++i) {
+        const dot = document.createElement("span");
+        dot.className = "presence-dot";
+        dot.style.background = people[i].color || "var(--accent)";
+        dot.title = people[i].id || `client-${i + 1}`;
+        presenceDotsEl.appendChild(dot);
+      }
+      if (n > maxDots) {
+        const more = document.createElement("span");
+        more.className = "presence-more";
+        more.textContent = `+${n - maxDots}`;
+        presenceDotsEl.appendChild(more);
+      }
+      renderRemoteCursors();
+    }
+
+    function syncMirrorStyle() {
+      const s = window.getComputedStyle(editor);
+      cursorMirrorEl.style.boxSizing = s.boxSizing;
+      cursorMirrorEl.style.width = `${editor.clientWidth}px`;
+      cursorMirrorEl.style.fontFamily = s.fontFamily;
+      cursorMirrorEl.style.fontSize = s.fontSize;
+      cursorMirrorEl.style.fontWeight = s.fontWeight;
+      cursorMirrorEl.style.fontStyle = s.fontStyle;
+      cursorMirrorEl.style.letterSpacing = s.letterSpacing;
+      cursorMirrorEl.style.lineHeight = s.lineHeight;
+      cursorMirrorEl.style.textTransform = s.textTransform;
+      cursorMirrorEl.style.padding = s.padding;
+      cursorMirrorEl.style.border = s.border;
+      cursorMirrorEl.style.tabSize = s.tabSize;
+    }
+
+    function caretCoordinates(index) {
+      const safe = Math.max(0, Math.min(index, editor.value.length));
+      syncMirrorStyle();
+      cursorMirrorEl.textContent = editor.value.slice(0, safe);
+      const marker = document.createElement("span");
+      marker.textContent = "\u200b";
+      cursorMirrorEl.appendChild(marker);
+      return {
+        left: marker.offsetLeft - editor.scrollLeft,
+        top: marker.offsetTop - editor.scrollTop,
+      };
+    }
+
+    function renderRemoteCursors() {
+      remoteCursorLayerEl.replaceChildren();
+      for (const p of presenceClients) {
+        if (!p || p.id === presenceSelfId) continue;
+        if (!Number.isInteger(p.cursor)) continue;
+        const at = caretCoordinates(p.cursor);
+        if (at.top < -24 || at.top > editor.clientHeight + 8) continue;
+
+        const caret = document.createElement("div");
+        caret.className = "remote-caret";
+        caret.style.background = p.color || "var(--accent)";
+        caret.style.left = `${at.left}px`;
+        caret.style.top = `${at.top}px`;
+
+        const label = document.createElement("div");
+        label.className = "remote-caret-label";
+        label.style.background = p.color || "var(--accent)";
+        label.textContent = p.id;
+        caret.appendChild(label);
+        remoteCursorLayerEl.appendChild(caret);
+      }
+    }
+
+    function sendCursorPosition() {
+      if (!socket || socket.readyState !== WebSocket.OPEN) return;
+      const pos = editor.selectionStart ?? 0;
+      if (pos === lastSentCursor) return;
+      lastSentCursor = pos;
+      socket.send(`cursor:${pos}`);
+    }
+
+    // -------------------------------------------------------------------------
+    // WebSocket — connect when pt-paxos is run with --websocket / -W
+    // -------------------------------------------------------------------------
+    /** Passed as Y.applyUpdate origin so txs are non-local (no echo to server). */
+    const WS_REMOTE_ORIGIN = "websocket-remote";
+
+    let socket = null;
+
+    function connectWebSocket() {
+      socket = new WebSocket(WS_URL);
+      socket.binaryType = "arraybuffer";
+      socket.onopen = () => {
+        console.log("[WebSocket] connected to", WS_URL);
+        setStatus("Connected", "connected");
+        sendCursorPosition();
+      };
+      socket.onclose = () => {
+        console.log("[WebSocket] closed");
+        setStatus("Disconnected", "off");
+        setPresence([]);
+      };
+      socket.onerror = (e) => {
+        console.warn("[WebSocket] error", e);
+      };
+      socket.onmessage = (ev) => {
+        const data = ev.data;
+        if (data instanceof ArrayBuffer && data.byteLength > 0) {
+          Y.applyUpdate(ydoc, new Uint8Array(data), WS_REMOTE_ORIGIN);
+          console.log("[WebSocket] applied remote Yjs update", data.byteLength, "bytes");
+        } else if (typeof data === "string" && data.length > 0) {
+          try {
+            const msg = JSON.parse(data);
+            if (msg?.type === "presence" && Array.isArray(msg.clients)) {
+              presenceSelfId = typeof msg.self === "string" ? msg.self : null;
+              setPresence(msg.clients);
+              return;
+            }
+          } catch (_) {
+            // Ignore non-JSON control messages.
+          }
+          console.log("[WebSocket] non-update text message", data);
+        } else {
+          console.log("[WebSocket] skip apply (empty or unsupported payload)", data);
+        }
+      };
+    }
+
+    /**
+     * Send bytes to server (incremental Yjs updates from {@code ydoc.on('update')}).
+     * @param {Uint8Array|ArrayBuffer|string} payload
+     */
+    function sendToServer(payload) {
+      if (socket && socket.readyState === WebSocket.OPEN) {
+        socket.send(payload);
+      } else {
+        console.log("[WebSocket] skip send (not open); payload type:",
+          payload?.constructor?.name ?? typeof payload);
+      }
+    }
+
+    // Paxos orders incremental Yjs updates; full encodeStateAsUpdate(ydoc) per edit is fragile
+    // when many clients merge concurrently (and balloons message size).
+    ydoc.on("update", (update, origin) => {
+      if (origin === WS_REMOTE_ORIGIN) return;
+      if (!(update instanceof Uint8Array) || update.byteLength === 0) return;
+      sendToServer(update);
+    });
+
+    // Expose stubs on window for quick manual testing in DevTools if you want.
+    window.__editorStub = {
+      connectWebSocket,
+      sendToServer,
+      getSocket: () => socket,
+      WS_URL,
+      ydoc,
+      ytext,
+    };
+
+    // -------------------------------------------------------------------------
+    // Textarea ↔ Y.Text binding (local only; diff helper is internal to binding)
+    // -------------------------------------------------------------------------
+    /**
+     * Internal: single logical edit between two strings (typing / paste / cut).
+     * Used only to translate DOM textarea changes into Y.Text ops — not for console logging.
+     */
+    function computeTextDelta(oldStr, newStr) {
+      if (oldStr === newStr) return null;
+
+      let a = 0;
+      const oldLen = oldStr.length;
+      const newLen = newStr.length;
+      while (a < oldLen && a < newLen && oldStr[a] === newStr[a]) a++;
+
+      let bOld = oldLen - 1;
+      let bNew = newLen - 1;
+      while (bOld >= a && bNew >= a && oldStr[bOld] === newStr[bNew]) {
+        bOld--;
+        bNew--;
+      }
+
+      const deleted = oldStr.slice(a, bOld + 1);
+      const inserted = newStr.slice(a, bNew + 1);
+
+      if (deleted.length === 0 && inserted.length > 0) {
+        return { kind: "insert", pos: a, text: inserted };
+      }
+      if (inserted.length === 0 && deleted.length > 0) {
+        return { kind: "delete", pos: a, len: deleted.length, text: deleted };
+      }
+      return { kind: "replace", pos: a, removed: deleted, inserted };
+    }
+
+    /** Push current textarea contents into ytext as minimal CRDT ops. */
+    function syncTextareaToYText(ev) {
+      const domText = editor.value;
+      const yStr = ytext.toString();
+      const delta = computeTextDelta(yStr, domText);
+      if (!delta) return;
+
+      ydoc.transact(() => {
+        if (delta.kind === "insert") {
+          ytext.insert(delta.pos, delta.text);
+        } else if (delta.kind === "delete") {
+          ytext.delete(delta.pos, delta.len);
+        } else {
+          ytext.delete(delta.pos, delta.removed.length);
+          ytext.insert(delta.pos, delta.inserted);
+        }
+      }, "textarea-input");
+    }
+
+    /** When a remote update arrives via Y.applyUpdate, refresh the DOM (local tx skips this). */
+    function syncYTextToTextarea() {
+      const next = ytext.toString();
+      if (editor.value === next) return;
+      const a = editor.selectionStart;
+      const b = editor.selectionEnd;
+      editor.value = next;
+      editor.setSelectionRange(Math.min(a, next.length), Math.min(b, next.length));
+      renderRemoteCursors();
+    }
+
+    ytext.observe((event, transaction) => {
+      console.log("[Yjs] content changed", {
+        delta: event.delta,
+        local: transaction.local,
+        origin: transaction.origin,
+      });
+
+      if (!transaction.local) {
+        syncYTextToTextarea();
+      }
+    });
+
+    // 'input' fires for typing, paste, cut, drop, etc.
+    editor.addEventListener("input", syncTextareaToYText);
+    editor.addEventListener("input", sendCursorPosition);
+    editor.addEventListener("input", renderRemoteCursors);
+    editor.addEventListener("click", sendCursorPosition);
+    editor.addEventListener("click", renderRemoteCursors);
+    editor.addEventListener("keyup", sendCursorPosition);
+    editor.addEventListener("keyup", renderRemoteCursors);
+    editor.addEventListener("select", sendCursorPosition);
+    editor.addEventListener("select", renderRemoteCursors);
+    editor.addEventListener("scroll", renderRemoteCursors);
+    window.addEventListener("resize", renderRemoteCursors);
+
+    connectWebSocket();
+
+  </script>
+</body>
+</html>
